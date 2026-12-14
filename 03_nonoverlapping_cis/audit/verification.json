@@ -1,0 +1,23 @@
+{
+  "organ_cohort_models_checked": 14,
+  "non_overlapping_pairs": 27696,
+  "organ_pair_cohort_records": 387744,
+  "loci_with_origin_status": 7586,
+  "loci_with_organ_regional_BAM": 1,
+  "checked_ppcor_pairs": 276,
+  "ppcor_max_rho_difference": 4.99933427988708e-13,
+  "ppcor_max_P_difference": 4.9871218266162e-13,
+  "sensitivities_checked": 42,
+  "figures": 7,
+  "environment": {
+    "python": "3.10.19 | packaged by conda-forge | (main, Oct 22 2025, 22:46:36) [Clang 19.1.7 ]",
+    "R": "R version 4.3.3 (2024-02-29) 1.1",
+    "platform": "macOS-15.6.1-x86_64-i386-64bit",
+    "scipy": "1.15.2",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "patsy": "1.0.2",
+    "matplotlib": "3.10.8",
+    "statsmodels": "0.14.5"
+  }
+}

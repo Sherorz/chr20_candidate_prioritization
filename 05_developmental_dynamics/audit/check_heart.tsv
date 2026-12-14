@@ -1,0 +1,2 @@
+organ	old_n	old_fits	dense_rows	old_dynamic	new_n	new_eligible	dynamic	max_diff_p	max_diff_amplitude	max_diff_tau
+heart	6468	1330	406146	1066	7586	1464	1212	5.55111512312578e-16	5.32907051820075e-15	5.55111512312578e-16

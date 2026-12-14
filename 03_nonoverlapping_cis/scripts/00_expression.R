@@ -1,0 +1,28 @@
+library(data.table)
+setDTthreads(3)
+tmp <- Sys.getenv("ERV03_CACHE")
+stopifnot(nzchar(tmp),dir.exists(tmp))
+root <- normalizePath("../../..")
+cache <- readRDS(file.path(root,"2026.11.19/ERV_cell_candidate_screen/cis/mapped_expression_cache.rds"))
+samples <- colnames(cache$erv_tpm)
+stopifnot(!anyDuplicated(samples),setequal(samples,colnames(cache$gene_tpm)))
+raw <- fread(file.path(root,"归档/data/02_processed/gene_TPM/human_gene_TPM.csv"),check.names=FALSE)
+tx <- unique(fread(file.path(root,"归档/data/02_processed/转录本_gene/human_mart_export.csv"))[,.(tid=get("Transcript stable ID"),gid=get("Gene stable ID"))])
+ids <- sub("\\.[0-9]+$","",raw[[1]])
+stopifnot(!anyDuplicated(tx$tid),!anyDuplicated(ids),setequal(samples,names(raw)[-1]))
+ei <- match(rownames(cache$erv_tpm),ids)
+stopifnot(!anyNA(ei),all(cache$erv_tpm==as.matrix(raw[ei,..samples])))
+ix <- setdiff(seq_along(ids),ei)
+gs <- tx$gid[match(ids[ix],tx$tid)]
+ok <- !is.na(gs)
+sums <- rowsum(as.matrix(raw[ix[ok],..samples]),gs[ok],reorder=FALSE)
+stopifnot(setequal(rownames(sums),rownames(cache$gene_tpm)))
+for (type in c("gene","erv")){
+ m <- cache[[paste0(type,"_tpm")]][,samples,drop=FALSE]
+ stopifnot(all(is.finite(m)),all(m>=0),!anyDuplicated(rownames(m)))
+ if (type=="gene") stopifnot(max(abs(sums[rownames(m),samples]-m))<1e-7)
+ writeBin(as.double(t(m)),file.path(tmp,paste0(type,".bin")),size=8,endian="little")
+ writeLines(rownames(m),file.path(tmp,paste0(type,".ids")))
+}
+writeLines(samples,file.path(tmp,"samples.ids"))
+fwrite(data.table(erv=nrow(cache$erv_tpm),genes=nrow(cache$gene_tpm),samples=length(samples),transcripts=length(ix),mapped=sum(ok),unmapped=sum(!ok)), "audit/matrix_verification.tsv",sep="\t")

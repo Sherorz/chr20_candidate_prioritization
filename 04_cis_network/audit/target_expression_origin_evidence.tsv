@@ -1,0 +1,3 @@
+locus_id	origin_status	source	organ	sample	filter	UTR_overlap_reads	UTR_overlap_covered_bp	left_LTR_reads	internal_reads	right_LTR_outside_UTR_reads	index_unique_fragments	index_ambiguous_fragments	evidence_type
+NC_000020.11_Homo_sa_467862_472902	reads_confined_to_shared_UTR_in_this_sample	2026.11.23/chr20_BAM_coverage/chr20_coverage_counts.tsv	kidney	ERR2598112	mapq10_NH1	12	364	0	0	0	NA	NA	regional_BAM
+NC_000020.11_Homo_sa_467862_472902	reads_confined_to_shared_UTR_in_this_sample	2026.11.23/chr20_BAM_coverage/chr20_coverage_counts.tsv	ovary	ERR2598145	mapq10_NH1	5	323	0	0	0	NA	NA	regional_BAM

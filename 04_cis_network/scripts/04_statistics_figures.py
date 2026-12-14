@@ -1,0 +1,96 @@
+from style import *
+b=read('network_centrality_ranking.tsv').query('eligible')
+d=read('nonoverlapping_network_ranking.tsv').query('eligible')
+a=b.set_index(L).loc[TARGET[0]]
+fig,ax=plt.subplots(1,2,figsize=(12.8,5.9))
+fig.subplots_adjust(left=.08,right=.96,bottom=.21,top=.74,wspace=.25)
+heading(fig,'B','Most evaluable ERVs have zero or one linked gene','Network B   /   5,096 evaluable human loci   ·   2,490 unassessed loci excluded from both panels')
+dist=b.degree.value_counts().reindex(np.arange(15),fill_value=0).sort_index()
+x=ax[0];axis(x)
+x.bar(dist.index,dist,color=[orange if i==a.degree else teal for i in dist.index],width=.76)
+x.set_yscale('log');x.set_ylim(.64,7200);x.set_xticks(np.arange(15));x.set_xlim(-.65,14.65)
+x.set_xlabel('Degree  ·  distinct genes',labelpad=10);x.set_ylabel('ERV count  (log scale)')
+for n,v in dist.items():
+    x.text(n,max(1,v)*1.23,f'{v}',ha='center',va='bottom',fontsize=8,color=orange if n==a.degree else ink)
+x.text(.95,.90,'chr20   3 genes\n312 loci tied',ha='right',va='top',transform=x.transAxes,color=orange,weight='bold',linespacing=1.5)
+x=ax[1];axis(x)
+q=b.weighted_degree
+bins=np.arange(0,3.101,.10)
+pos,edges=np.histogram(q[q>0],bins)
+x.bar(edges[:-1]+.05,pos,width=.088,color=teal)
+x.bar(-.09,(q==0).sum(),color=mute,width=.088)
+x.set_yscale('log');x.set_ylim(.64,7200);x.set_xlim(-.2,3.1)
+x.set_xticks([-.09,.5,1,1.5,2,2.5,3],['0','0.5','1','1.5','2','2.5','3'])
+x.set_xlabel('Weighted degree',labelpad=10);x.set_ylabel('ERV count  (log scale)')
+x.axvline(a.weighted_degree,color=orange,lw=1.6)
+x.text(a.weighted_degree+.08,3200,f'chr20   {a.weighted_degree:.3f}\nRank {int(a.weighted_degree_rank)} of {len(b):,}',color=orange,va='top',weight='bold',linespacing=1.45)
+x.text(.95,.55,'Gray bar\n2,400 zeros',ha='right',va='center',transform=x.transAxes,color=mute,fontsize=9)
+save(pd.DataFrame({'bin_start':edges[:-1],'bin_end':edges[1:],'positive_count':pos,'zero_count_separate':(q==0).sum()}),'figures/source_data/B_bins.tsv')
+finish(fig,'B_distributions','Zero has its own bar. Positive weights are binned at 0.1 intervals. Each ERV–gene edge is counted once across organs.')
+fig=plt.figure(figsize=(12.6,6.3))
+heading(fig,'C','More evaluable genes give an ERV more chances to form edges','Network B   /   One cell per observed combination of evaluable genes and degree   ·   Spearman ρ = 0.549')
+x=fig.add_axes([.076,.20,.55,.59]);axis(x,'both')
+t=read('figures/source_data/C_opportunity.tsv')
+x.plot([0,15],[0,15],ls=(0,(3,3)),lw=1,color=mute)
+im=x.scatter(t.evaluable_nearby_genes,t.degree,c=t.n,s=70,cmap=cmap,norm=LogNorm(1,t.n.max()),marker='s',linewidths=0)
+x.scatter([3],[3],s=145,facecolor='none',edgecolors=orange,lw=1.8)
+x.annotate('chr20   3 of 3',xy=(3,3.5),xytext=(1,8),color=orange,weight='bold',arrowprops=dict(arrowstyle='-',color=orange,lw=1))
+x.set(xlim=(.3,t.evaluable_nearby_genes.max()+.8),ylim=(-.55,15),xlabel='Evaluable genes within ±100 kb',ylabel='Degree')
+x.set_xticks([1,3,5,10,15,20,25,30,35,40][:sum(v<=t.evaluable_nearby_genes.max() for v in [1,3,5,10,15,20,25,30,35,40])])
+cbar=fig.colorbar(im,cax=fig.add_axes([.642,.235,.011,.52]),ticks=[1,10,100,1000],format=FuncFormatter(lambda v,p:f'{v:,.0f}'))
+cbar.ax.set_title('Loci',fontsize=9,loc='center',pad=9);cbar.outline.set_visible(False)
+v=b.query('evaluable_nearby_genes==3');s=v.degree.value_counts().sort_index()
+x=fig.add_axes([.763,.20,.204,.59]);axis(x)
+x.set_title('Exactly 3 evaluable genes',fontsize=11,pad=14)
+x.bar(s.index,s,color=[teal,teal,teal,orange],width=.65);x.set_ylim(0,s.max()*1.22);x.set_xticks(range(4));x.set_xlabel('Degree');x.set_ylabel('ERV count')
+for n,y in s.items():x.text(n,y+5,str(y),ha='center',weight='bold')
+finish(fig,'C_evaluable_genes','The dashed line marks the maximum possible degree. Of 683 loci with three evaluable genes, 41 link to all three. chr20 ranks 17th by weight in this group.')
+fig,axes=plt.subplots(2,2,figsize=(14.4,14))
+fig.subplots_adjust(left=.20,right=.95,bottom=.08,top=.897,hspace=.25,wspace=.71)
+heading(fig,'D','Top 20 loci by three connectivity measures and non-overlap','Labels show hg38 chromosome and start. Two reference loci follow each list. Ranks use all eligible loci in that panel.')
+for x,(tab,tt,var,df) in zip(axes.flat,[('B_degree','B    Degree','degree',b),('B_weighted','B    Weighted degree','weighted_degree',b),('B_normalized_min5','B    Normalized degree   ·   ≥5 genes','normalized_degree',b),('D_degree','D    Non-overlapping degree','degree',d)]):
+    t=read('top20_'+tab+'.tsv')
+    g=pd.concat([t,df.set_index(L,drop=False).loc[TARGET]],ignore_index=True)
+    vmax=t[var].max()
+    labels=[]
+    x.axhspan(19.6,21.6,color=soft,zorder=0)
+    for i,r in g.iterrows():
+        isref=i>=20
+        color=orange if i==20 else purple if i==21 else teal
+        label=r.position.split('-')[0]
+        if isref:label=('Target   ' if i==20 else 'Backup   ')+label
+        labels.append(label)
+        ok=(var!='normalized_degree' or r.evaluable_nearby_genes>=5)
+        if ok:
+            x.hlines(i,0,r[var],color=light if i<20 else color,lw=2)
+            x.plot(r[var],i,'o',ms=5,color=color)
+            num=('%d'%r[var]) if var=='degree' else f'{r[var]:.3f}'
+            x.text(r[var]+.04*vmax,i,num,va='center',fontsize=8,color=color,weight='bold' if isref else 'normal')
+            if isref:
+                col='normalized_rank_min5' if var=='normalized_degree' else var+'_rank'
+                x.text(1.27*vmax,i,f'#{int(r[col])}',ha='right',va='center',fontsize=8,color=color,weight='bold')
+        else:x.text(.03,i,'3/3   ·   below 5-gene minimum',color=color,va='center',fontsize=8.6)
+    x.set_yticks(range(len(g)),labels,fontsize=8.5)
+    for i,c in [(20,orange),(21,purple)]:x.get_yticklabels()[i].set_color(c)
+    x.set_ylim(21.8,-.9);x.set_xlim(0,vmax*1.30)
+    x.set_xticks([0,.25,.5,.75,1] if var=='normalized_degree' else [0,1,2,3] if var=='weighted_degree' else [0,3,6,9,12,15])
+    x.set_title(tt+'    /    n = '+f'{t.list_N.iloc[0]:,}',fontsize=11.5,pad=13)
+    axis(x,'x');x.spines['left'].set_visible(False)
+finish(fig,'D_top20','Ties share the first occupied rank. The display uses secondary metrics and then locus ID to select 20 rows. All ties at the cutoff are retained in the source tables.')
+fig,axes=plt.subplots(1,2,figsize=(12.7,6.35))
+fig.subplots_adjust(left=.085,right=.963,bottom=.205,top=.747,wspace=.3)
+heading(fig,'E','Removing overlapping pairs reduces the chr20 weight by 64%','Fixed set of 4,853 loci evaluable in B and D   /   Competition ranks, with rank 1 at the upper left')
+s=read('figures/source_data/E_fixed_ranks.tsv')
+for x,v,lab,lim in zip(axes,['degree','weighted_degree'],['Degree rank','Weighted degree rank'],[2750,2750]):
+    axis(x,'both')
+    k=[v+'_fixed_rank_'+n for n in 'BD']
+    pts=s.groupby(k).size().reset_index(name='n')
+    x.plot([0,lim],[0,lim],color=mute,linestyle=(0,(4,3)),lw=.9)
+    x.scatter(pts[k[0]],pts[k[1]],s=10+17*np.log2(pts.n) if v=='degree' else 6+3*np.log2(pts.n),color=teal,alpha=.76 if v=='degree' else .42,lw=0)
+    for i,col,title,pos in [(1,purple,'chr11',(.58,.90)),(0,orange,'chr20',(.58,.76))]:
+        xx,yy=s.set_index(L).loc[TARGET[i],k].astype(int)
+        x.scatter(xx,yy,s=185 if v=='degree' else 75,facecolors='none',edgecolors=col,lw=1.6,zorder=4)
+        x.annotate(f'{title}   {xx} → {yy}',(xx,yy),xytext=pos,textcoords='axes fraction',ha='left',va='center',fontsize=9.4,weight='bold',color=col,arrowprops=dict(arrowstyle='-',color=col,lw=1,shrinkB=8))
+    x.set_title(lab,fontsize=11.5,pad=12);x.set(xlim=(-60,lim),ylim=(lim,-60),xlabel='B  ·  all pairs',ylabel='D  ·  non-overlapping pairs')
+    x.set_xticks([1,500,1000,1500,2000,2500]);x.set_yticks([1,500,1000,1500,2000,2500])
+finish(fig,'E_rank_changes','Point area increases with ties. Points below the diagonal move to a lower rank. All zero-degree loci share the first rank in the final tie group.')

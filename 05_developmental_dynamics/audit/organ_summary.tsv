@@ -1,0 +1,8 @@
+organ	samples	ages	eligible	dynamic	stable	original_eligible	original_dynamic	A_tested	A_significant	changed_on_original
+brain	53	34	1474	742	533	1287	646	4587	1739	0
+cerebellum	58	36	1832	367	238	1610	306	5064	859	8
+heart	44	28	1464	1212	969	1294	1066	4381	2145	1
+kidney	36	23	1346	892	643	1192	789	4645	1873	0
+liver	49	28	939	222	115	823	196	3244	595	0
+ovary	18	13	1370	119	63	1202	93	4243	275	2
+testis	39	26	1682	398	276	1468	331	4791	1176	2

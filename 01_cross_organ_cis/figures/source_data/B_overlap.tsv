@@ -1,0 +1,33 @@
+overlap_class	k	pairs	denominator	fraction	scope
+nonoverlap	0	23474	27696	0.847559214326979	All genomic pairs
+nonoverlap	1	2428	27696	0.0876660889659157	All genomic pairs
+nonoverlap	2	788	27696	0.0284517619872906	All genomic pairs
+nonoverlap	3	460	27696	0.0166088965915656	All genomic pairs
+nonoverlap	4	272	27696	0.0098209127671866	All genomic pairs
+nonoverlap	5	157	27696	0.00566868861929521	All genomic pairs
+nonoverlap	6	103	27696	0.00371894858463316	All genomic pairs
+nonoverlap	7	14	27696	0.000505488157134604	All genomic pairs
+overlap	0	2394	3264	0.733455882352941	All genomic pairs
+overlap	1	401	3264	0.122855392156863	All genomic pairs
+overlap	2	179	3264	0.0548406862745098	All genomic pairs
+overlap	3	119	3264	0.0364583333333333	All genomic pairs
+overlap	4	82	3264	0.0251225490196078	All genomic pairs
+overlap	5	51	3264	0.015625	All genomic pairs
+overlap	6	31	3264	0.00949754901960784	All genomic pairs
+overlap	7	7	3264	0.00214460784313726	All genomic pairs
+nonoverlap	0	11122	15344	0.724843587069864	Pairs with an evaluable organ
+nonoverlap	1	2428	15344	0.158237747653806	Pairs with an evaluable organ
+nonoverlap	2	788	15344	0.0513555787278415	Pairs with an evaluable organ
+nonoverlap	3	460	15344	0.0299791449426486	Pairs with an evaluable organ
+nonoverlap	4	272	15344	0.0177267987486966	Pairs with an evaluable organ
+nonoverlap	5	157	15344	0.0102320125130344	Pairs with an evaluable organ
+nonoverlap	6	103	15344	0.00671272158498436	Pairs with an evaluable organ
+nonoverlap	7	14	15344	0.000912408759124088	Pairs with an evaluable organ
+overlap	0	864	1734	0.498269896193772	Pairs with an evaluable organ
+overlap	1	401	1734	0.231257208765859	Pairs with an evaluable organ
+overlap	2	179	1734	0.10322952710496	Pairs with an evaluable organ
+overlap	3	119	1734	0.0686274509803922	Pairs with an evaluable organ
+overlap	4	82	1734	0.0472895040369089	Pairs with an evaluable organ
+overlap	5	51	1734	0.0294117647058824	Pairs with an evaluable organ
+overlap	6	31	1734	0.0178777393310265	Pairs with an evaluable organ
+overlap	7	7	1734	0.00403690888119954	Pairs with an evaluable organ

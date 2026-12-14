@@ -1,0 +1,25 @@
+{
+  "n_loci": 7586,
+  "whole_rows": 15172,
+  "terminal_rows": 30344,
+  "internal_and_domain_rows": 55106,
+  "gtf_evaluable": 7308,
+  "old_whole_matching_loci_per_feature": 7308,
+  "old_verified_features": [
+    "gene_bp",
+    "CDS_bp",
+    "exon_bp",
+    "intron_bp",
+    "promoter_bp"
+  ],
+  "verified_sequence_orientation": 7586,
+  "all_caller_tsd_verified": true,
+  "strict_primary_all_same_ids": false,
+  "evidence": {
+    "ambiguous": 5477,
+    "confirmed": 2025,
+    "unknown": 84
+  },
+  "rank_crosscheck": "All locus ranks equal Prompt 01",
+  "verified_figure_pairs": 7
+}

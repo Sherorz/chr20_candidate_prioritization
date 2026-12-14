@@ -1,0 +1,7 @@
+feature	start	end
+left_3prime_LTR	467862	468330
+internal	468331	472434
+right_5prime_LTR_experimental	472435	472902
+UTR_overlap	472498	472902
+left_TSD	467856	467861
+right_TSD	472903	472908

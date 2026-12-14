@@ -1,0 +1,15 @@
+cohort	organ	samples	tested	loci	after	retained	direct	wide
+all_libraries	brain	53	1366	453	147	138	136	136
+all_libraries	cerebellum	58	1357	446	81	77	71	70
+all_libraries	heart	44	1191	419	109	103	100	102
+all_libraries	kidney	36	1260	432	110	105	104	113
+all_libraries	liver	49	1192	418	168	159	154	151
+all_libraries	ovary	18	1208	421	0	0	0	2
+all_libraries	testis	39	1574	492	118	103	103	103
+known_donors	brain	32	1177	416	51	47	47	47
+known_donors	cerebellum	33	1227	421	50	47	40	40
+known_donors	heart	34	1174	417	55	47	46	44
+known_donors	kidney	27	1192	419	37	35	33	23
+known_donors	liver	37	1093	393	140	132	129	131
+known_donors	ovary	18	1208	421	0	0	0	2
+known_donors	testis	26	1181	416	72	63	60	66

@@ -1,0 +1,2 @@
+organ	old_n	old_fits	dense_rows	old_dynamic	new_n	new_eligible	dynamic	max_diff_p	max_diff_amplitude	max_diff_tau
+liver	6468	872	73892	196	7586	939	222	5.55111512312578e-16	5.32907051820075e-15	5.55111512312578e-16

@@ -1,0 +1,2 @@
+organ	old_n	old_fits	dense_rows	old_dynamic	new_n	new_eligible	dynamic	max_diff_p	max_diff_amplitude	max_diff_tau
+cerebellum	6468	1626	115362	306	7586	1832	367	5.55111512312578e-16	5.10702591327572e-15	5.55111512312578e-16

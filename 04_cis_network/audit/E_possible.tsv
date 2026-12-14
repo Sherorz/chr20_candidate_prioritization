@@ -1,0 +1,4 @@
+host_class	n_loci	records
+exonic_or_UTR	1441	59171
+no_host	2816	83405
+span_only	1940	51296

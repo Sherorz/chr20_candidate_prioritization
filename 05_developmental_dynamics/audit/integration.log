@@ -1,0 +1,76 @@
+            samples  ages  eligible dynamic stable  original_eligible original_dynamic  A_tested  A_significant  changed_on_original
+organ                                                                                                                               
+brain            53    34      1474     742    533               1287              646      4587           1739                    0
+cerebellum       58    36      1832     367    238               1610              306      5064            859                    8
+heart            44    28      1464    1212    969               1294             1066      4381           2145                    1
+kidney           36    23      1346     892    643               1192              789      4645           1873                    0
+liver            49    28       939     222    115                823              196      3244            595                    0
+ovary            18    13      1370     119     63               1202               93      4243            275                    2
+testis           39    26      1682     398    276               1468              331      4791           1176                    2
+                                                               reason    adjusted_gene  degree  development_rank
+erv_id                                                                                                          
+NC_000020.11_Homo_sa_467862_472902        Selected_experimental_locus          TBC1D20     3.0               NaN
+NC_000011.10_Homo_sa_77885529_77899042           Historical_candidate  ENSG00000255115     4.0            1143.0
+NC_000007.14_Homo_sa_64990510_64999737                        cross#1  ENSG00000227113     7.0              52.0
+NC_000019.10_Homo_sa_11905445_11912077                        cross#2           ZNF440     7.0              14.0
+NC_000013.11_Homo_sa_56040251_56046277                       kidney#1          HNF4GP1     1.0               NaN
+NC_000010.11_Homo_sa_70188499_70196693                       kidney#2           NPFFR1     3.0            1143.0
+NC_000005.10_Homo_sa_141107678_141117420                    network#1           PCDHB1    14.0             684.0
+NC_000005.10_Homo_sa_140731457_140746302                    network#2              NaN    13.0               NaN
+NC_000001.11_Homo_sa_1412236_1418776            network#3|structure#1           INTS11    11.0             202.0
+NC_000019.10_Homo_sa_6656123_6661725                      structure#2           GPR108     3.0            1143.0
+NC_000019.10_Homo_sa_36324869_36331042                     dynamics#1              NaN     4.0               1.0
+NC_000003.12_Homo_sa_129901266_129907274                   dynamics#2              NaN     2.0               1.0
+nonoverlap_locus_rank            1017.0
+structural_rank                    27.0
+structural_end                     27.0
+structural_N                         36
+structural_pct                25.714286
+best_pair_global_rank             159.0
+cross_organ_rank                  136.0
+cross_organ_end                   136.0
+cross_organ_N                      5096
+cross_organ_pct               97.350343
+nonoverlap_rank                  1017.0
+nonoverlap_end                   1017.0
+nonoverlap_N                       4853
+nonoverlap_pct                79.060181
+adjusted_pair_rank                137.0
+adjusted_pair_N                  9402.0
+adjusted_association_rank         121.0
+adjusted_association_end          121.0
+adjusted_association_N             3583
+adjusted_association_pct      96.649916
+M2_shared_rank                     22.0
+M2_shared_end                      22.0
+M2_shared_N                         419
+M2_shared_pct                 94.976077
+M2_terminal_UTR_rank                7.0
+M2_terminal_UTR_end                 7.0
+M2_terminal_UTR_N                    29
+M2_terminal_UTR_pct           78.571429
+M2_strict_rank                      2.0
+M2_strict_end                       2.0
+M2_strict_N                           5
+M2_strict_pct                      75.0
+network_rank                      275.0
+network_end                       586.0
+network_N                          5096
+network_pct                   94.622179
+weighted_rank                     214.0
+weighted_end                      214.0
+weighted_N                         5096
+weighted_pct                  95.819431
+normalized_rank                     1.0
+normalized_end                    631.0
+normalized_N                       5096
+normalized_pct                    100.0
+network_D_rank                    445.0
+network_D_end                     994.0
+network_D_N                        4853
+network_D_pct                 90.849134
+median_significant_amp_pct          NaN
+development_rank                    NaN
+development_end                     NaN
+development_N                      2390
+development_pct                     NaN
