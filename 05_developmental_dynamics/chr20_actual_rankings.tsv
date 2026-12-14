@@ -1,0 +1,158 @@
+metric	scope	unit	value	rank	tie_end	N	strictly_better	n_tied	percentile	percentile_low	better_in_union	source	note
+cross_organ	global	locus	5	136	136	5096	135	1	97.350343474	97.350343474	4	01	最佳配对三键排序，含重叠宿主
+adjusted_association	kidney	locus	0.62362463826	121	121	3583	120	1	96.6499162479	96.6499162479	6	03 all_adaptive	已知供体肾脏，按每个位点最强绝对值
+network	global	locus	3	275	586	5096	274	312	94.6221786065	88.518155054	7	04 B	独立连接数，含重叠基因
+structural	global	locus	0.865384615385	27	27	36	26	1	25.7142857143	25.7142857143	3	02 S2	仅描述 3′ UTR 覆盖比例，大不等于好
+development	global	locus	NA	NA	NA	2390	NA	NA	NA	NA	NA	05 V10	无合格器官，主分析无名次
+nonoverlap	global	locus	2	1017	1017	4853	1016	1	79.0601813685	79.0601813685	14	02	去掉重叠基因的跨器官最佳配对
+weighted	global	locus	0.722331808514	214	214	5096	213	1	95.8194308145	95.8194308145	7	04 B	加权连接度
+normalized	global	locus	1	1	631	5096	0	631	100	87.634936212	0	04 B	3/3，分母小于 5
+network_D	global	locus	2	445	994	4853	444	550	90.8491343776	79.5342126958	7	04 D	删除跨度重叠边
+M2_shared	kidney	locus	0.62362463826	22	22	419	21	1	94.976076555	94.976076555	1	03 shared	已知供体肾脏，相同模型 M2
+M2_terminal_UTR	kidney	locus	0.62362463826	7	7	29	6	1	78.5714285714	78.5714285714	1	03 terminal_UTR	已知供体肾脏，S2 子集
+M2_strict	kidney	locus	0.62362463826	2	2	5	1	1	75	75	1	03 strict	已知供体肾脏，严格结构组
+strict_cross_organ_rank	strict_S4	locus	136	1	1	5	0	1	100	100	NA	02	5 个严格同类内的顺位，value 是全部位点中的名次
+strict_nonoverlap_rank	strict_S4	locus	1017	3	3	5	2	1	50	50	NA	02	5 个严格同类内的顺位，value 是全部位点中的名次
+cross_CSNK2A1	all	pair	5	159	159	17078	158	1	99.0747789424	99.0747789424	NA	01	仅可估配对
+cross_TBC1D20	all	pair	2	1820	1820	17078	1819	1	89.3482461791	89.3482461791	NA	01	仅可估配对
+cross_TBC1D20	nonoverlap	pair	2	1446	1446	15344	1445	1	90.5820243759	90.5820243759	NA	01	仅可估配对
+TBC1D20_all_M1	brain	pair	0.0839928676062	8967	8967	11811	8966	1	24.0812870449	24.0812870449	NA	03 known_donors	FDR=0.860411
+TBC1D20_all_adaptive	brain	pair	-0.246935993653	3129	3129	9204	3128	1	66.0110833424	66.0110833424	NA	03 known_donors	FDR=0.543745
+TBC1D20_shared	brain	pair	-0.246935993653	422	422	1177	421	1	64.2006802721	64.2006802721	NA	03 known_donors	FDR=0.52654
+TBC1D20_terminal_UTR	brain	pair	-0.246935993653	42	42	124	41	1	66.6666666667	66.6666666667	NA	03 known_donors	FDR=0.52654
+TBC1D20_strict	brain	pair	-0.246935993653	5	5	24	4	1	82.6086956522	82.6086956522	NA	03 known_donors	FDR=0.52654
+TBC1D20_all_M1	brain	pair	0.256043859998	3257	3257	12904	3256	1	74.7655583973	74.7655583973	NA	03 all_libraries	FDR=0.265169
+TBC1D20_all_adaptive	brain	pair	-0.168261751161	4369	4369	10161	4368	1	57.0078740157	57.0078740157	NA	03 all_libraries	FDR=0.54787
+TBC1D20_shared	brain	pair	-0.168261751161	622	622	1366	621	1	54.5054945055	54.5054945055	NA	03 all_libraries	FDR=0.522888
+TBC1D20_terminal_UTR	brain	pair	-0.168261751161	70	70	138	69	1	49.6350364964	49.6350364964	NA	03 all_libraries	FDR=0.522888
+TBC1D20_strict	brain	pair	-0.168261751161	10	10	24	9	1	60.8695652174	60.8695652174	NA	03 all_libraries	FDR=0.522888
+TBC1D20_all_M1	cerebellum	pair	0.187366618645	5724	5724	12288	5723	1	53.4223162692	53.4223162692	NA	03 known_donors	FDR=0.65365
+TBC1D20_all_adaptive	cerebellum	pair	0.155123837515	5167	5167	9623	5166	1	46.3105383496	46.3105383496	NA	03 known_donors	FDR=0.743784
+TBC1D20_shared	cerebellum	pair	0.155123837515	681	681	1227	680	1	44.5350734095	44.5350734095	NA	03 known_donors	FDR=0.729906
+TBC1D20_terminal_UTR	cerebellum	pair	0.155123837515	63	63	127	62	1	50.7936507937	50.7936507937	NA	03 known_donors	FDR=0.729906
+TBC1D20_strict	cerebellum	pair	0.155123837515	13	13	24	12	1	47.8260869565	47.8260869565	NA	03 known_donors	FDR=0.729906
+TBC1D20_all_M1	cerebellum	pair	0.318288505587	1528	1528	13014	1527	1	88.2655805733	88.2655805733	NA	03 all_libraries	FDR=0.134718
+TBC1D20_all_adaptive	cerebellum	pair	0.315185196098	1152	1152	10244	1151	1	88.7630576979	88.7630576979	NA	03 all_libraries	FDR=0.156864
+TBC1D20_shared	cerebellum	pair	0.315185196098	174	174	1357	173	1	87.2418879056	87.2418879056	NA	03 all_libraries	FDR=0.140201
+TBC1D20_terminal_UTR	cerebellum	pair	0.315185196098	21	21	133	20	1	84.8484848485	84.8484848485	NA	03 all_libraries	FDR=0.140201
+TBC1D20_strict	cerebellum	pair	0.315185196098	4	4	24	3	1	86.9565217391	86.9565217391	NA	03 all_libraries	FDR=0.140201
+TBC1D20_all_M1	heart	pair	0.0248546544536	10880	10880	11859	10879	1	8.2560296846	8.2560296846	NA	03 known_donors	FDR=0.970942
+TBC1D20_all_adaptive	heart	pair	-0.288242738842	2091	2091	9222	2090	1	77.3343455157	77.3343455157	NA	03 known_donors	FDR=0.47135
+TBC1D20_shared	heart	pair	-0.288242738842	316	316	1174	315	1	73.1457800512	73.1457800512	NA	03 known_donors	FDR=0.408604
+TBC1D20_terminal_UTR	heart	pair	-0.288242738842	34	34	123	33	1	72.9508196721	72.9508196721	NA	03 known_donors	FDR=0.408604
+TBC1D20_strict	heart	pair	-0.288242738842	9	9	24	8	1	65.2173913043	65.2173913043	NA	03 known_donors	FDR=0.408604
+TBC1D20_all_M1	heart	pair	0.113697659376	7493	7493	12029	7492	1	37.7120053209	37.7120053209	NA	03 all_libraries	FDR=0.751096
+TBC1D20_all_adaptive	heart	pair	-0.193499032718	3758	3758	9348	3757	1	59.8052851182	59.8052851182	NA	03 all_libraries	FDR=0.540151
+TBC1D20_shared	heart	pair	-0.193499032718	527	527	1191	526	1	55.7983193277	55.7983193277	NA	03 all_libraries	FDR=0.496097
+TBC1D20_terminal_UTR	heart	pair	-0.193499032718	48	48	124	47	1	61.7886178862	61.7886178862	NA	03 all_libraries	FDR=0.496097
+TBC1D20_strict	heart	pair	-0.193499032718	13	13	24	12	1	47.8260869565	47.8260869565	NA	03 all_libraries	FDR=0.496097
+TBC1D20_all_M1	kidney	pair	0.642537672035	180	180	12141	179	1	98.5255354201	98.5255354201	NA	03 known_donors	FDR=0.0270415
+TBC1D20_all_adaptive	kidney	pair	0.62362463826	137	137	9402	136	1	98.5533453888	98.5533453888	NA	03 known_donors	FDR=0.0532952
+TBC1D20_shared	kidney	pair	0.62362463826	29	29	1192	28	1	97.6490344249	97.6490344249	NA	03 known_donors	FDR=0.0365802
+TBC1D20_terminal_UTR	kidney	pair	0.62362463826	12	12	122	11	1	90.9090909091	90.9090909091	NA	03 known_donors	FDR=0.0365802
+TBC1D20_strict	kidney	pair	0.62362463826	5	5	24	4	1	82.6086956522	82.6086956522	NA	03 known_donors	FDR=0.0365802
+TBC1D20_all_M1	kidney	pair	0.655548208183	273	273	12474	272	1	97.8192896657	97.8192896657	NA	03 all_libraries	FDR=0.000876167
+TBC1D20_all_adaptive	kidney	pair	0.604585604615	271	271	9709	270	1	97.2187886279	97.2187886279	NA	03 all_libraries	FDR=0.00514231
+TBC1D20_shared	kidney	pair	0.604585604615	32	32	1260	31	1	97.5377283558	97.5377283558	NA	03 all_libraries	FDR=0.00602162
+TBC1D20_terminal_UTR	kidney	pair	0.604585604615	9	9	127	8	1	93.6507936508	93.6507936508	NA	03 all_libraries	FDR=0.00602162
+TBC1D20_strict	kidney	pair	0.604585604615	2	2	24	1	1	95.652173913	95.652173913	NA	03 all_libraries	FDR=0.00602162
+TBC1D20_all_M1	liver	pair	0.761176187034	82	82	11008	81	1	99.2641046607	99.2641046607	NA	03 known_donors	FDR=9.48435e-06
+TBC1D20_all_adaptive	liver	pair	0.54446504509	539	539	8542	538	1	93.7009717832	93.7009717832	NA	03 known_donors	FDR=0.0109431
+TBC1D20_shared	liver	pair	0.54446504509	82	82	1093	81	1	92.5824175824	92.5824175824	NA	03 known_donors	FDR=0.00961379
+TBC1D20_terminal_UTR	liver	pair	0.54446504509	11	11	118	10	1	91.452991453	91.452991453	NA	03 known_donors	FDR=0.00961379
+TBC1D20_strict	liver	pair	0.54446504509	2	2	24	1	1	95.652173913	95.652173913	NA	03 known_donors	FDR=0.00961379
+TBC1D20_all_M1	liver	pair	0.707542571855	69	69	11704	68	1	99.4189524054	99.4189524054	NA	03 all_libraries	FDR=3.18643e-06
+TBC1D20_all_adaptive	liver	pair	0.453267753568	675	675	9107	674	1	92.5982868438	92.5982868438	NA	03 all_libraries	FDR=0.0179814
+TBC1D20_shared	liver	pair	0.453267753568	109	109	1192	108	1	90.9319899244	90.9319899244	NA	03 all_libraries	FDR=0.0150821
+TBC1D20_terminal_UTR	liver	pair	0.453267753568	19	19	128	18	1	85.8267716535	85.8267716535	NA	03 all_libraries	FDR=0.0150821
+TBC1D20_strict	liver	pair	0.453267753568	2	2	24	1	1	95.652173913	95.652173913	NA	03 all_libraries	FDR=0.0150821
+TBC1D20_all_M1	ovary	pair	0.126674746975	8313	8313	11883	8312	1	30.0454468945	30.0454468945	NA	03 known_donors	FDR=0.897761
+TBC1D20_all_adaptive	ovary	pair	-0.366769908416	2308	2308	9274	2307	1	75.1213199612	75.1213199612	NA	03 known_donors	FDR=0.614806
+TBC1D20_shared	ovary	pair	-0.366769908416	336	336	1208	335	1	72.2452361226	72.2452361226	NA	03 known_donors	FDR=0.589805
+TBC1D20_terminal_UTR	ovary	pair	-0.366769908416	29	29	120	28	1	76.4705882353	76.4705882353	NA	03 known_donors	FDR=0.589805
+TBC1D20_strict	ovary	pair	-0.366769908416	5	5	24	4	1	82.6086956522	82.6086956522	NA	03 known_donors	FDR=0.589805
+TBC1D20_all_M1	ovary	pair	0.126674746975	8313	8313	11883	8312	1	30.0454468945	30.0454468945	NA	03 all_libraries	FDR=0.897761
+TBC1D20_all_adaptive	ovary	pair	-0.366769908416	2308	2308	9274	2307	1	75.1213199612	75.1213199612	NA	03 all_libraries	FDR=0.614806
+TBC1D20_shared	ovary	pair	-0.366769908416	336	336	1208	335	1	72.2452361226	72.2452361226	NA	03 all_libraries	FDR=0.589805
+TBC1D20_terminal_UTR	ovary	pair	-0.366769908416	29	29	120	28	1	76.4705882353	76.4705882353	NA	03 all_libraries	FDR=0.589805
+TBC1D20_strict	ovary	pair	-0.366769908416	5	5	24	4	1	82.6086956522	82.6086956522	NA	03 all_libraries	FDR=0.589805
+TBC1D20_all_M1	testis	pair	0.390575790905	2445	2445	11880	2444	1	79.4258775991	79.4258775991	NA	03 known_donors	FDR=0.260144
+TBC1D20_all_adaptive	testis	pair	-0.13888178554	6054	6054	9260	6053	1	34.6257695215	34.6257695215	NA	03 known_donors	FDR=0.784936
+TBC1D20_shared	testis	pair	-0.13888178554	788	788	1181	787	1	33.3050847458	33.3050847458	NA	03 known_donors	FDR=0.776721
+TBC1D20_terminal_UTR	testis	pair	-0.13888178554	83	83	118	82	1	29.9145299145	29.9145299145	NA	03 known_donors	FDR=0.776721
+TBC1D20_strict	testis	pair	-0.13888178554	18	18	24	17	1	26.0869565217	26.0869565217	NA	03 known_donors	FDR=0.776721
+TBC1D20_all_M1	testis	pair	0.354555108192	2402	2402	13878	2401	1	82.697989479	82.697989479	NA	03 all_libraries	FDR=0.167241
+TBC1D20_all_adaptive	testis	pair	-0.267627175053	3187	3187	11049	3186	1	71.1622013034	71.1622013034	NA	03 all_libraries	FDR=0.371874
+TBC1D20_shared	testis	pair	-0.267627175053	480	480	1574	479	1	69.548633185	69.548633185	NA	03 all_libraries	FDR=0.360089
+TBC1D20_terminal_UTR	testis	pair	-0.267627175053	48	48	135	47	1	64.9253731343	64.9253731343	NA	03 all_libraries	FDR=0.360089
+TBC1D20_strict	testis	pair	-0.267627175053	12	12	24	11	1	52.1739130435	52.1739130435	NA	03 all_libraries	FDR=0.360089
+amplitude	brain	locus	NA	NA	NA	1474	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+p90	brain	locus	NA	NA	NA	1474	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+gam	brain	locus	NA	NA	NA	1474	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+deviance	brain	locus	NA	NA	NA	1474	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+tau	brain	locus	NA	NA	NA	1474	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+stability	brain	locus	NA	NA	NA	1474	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+A_amplitude	brain	locus	0.0493104021549	3056	3056	4587	3055	1	33.3842128216	33.3842128216	12	05 A	
+A_gam	brain	locus	0.0162880965101	1166	1166	4587	1165	1	74.5965983428	74.5965983428	9	05 A	
+A_deviance	brain	locus	0.24365646139	1412	1412	4587	1411	1	69.2324465765	69.2324465765	9	05 A	
+A_tau	brain	locus	0.385682751845	615	615	4587	614	1	86.6114260794	86.6114260794	4	05 A	
+amplitude	cerebellum	locus	NA	NA	NA	1832	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+p90	cerebellum	locus	NA	NA	NA	1832	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+gam	cerebellum	locus	NA	NA	NA	1832	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+deviance	cerebellum	locus	NA	NA	NA	1832	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+tau	cerebellum	locus	NA	NA	NA	1832	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+stability	cerebellum	locus	NA	NA	NA	1832	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+A_amplitude	cerebellum	locus	0.0256517111274	3706	3706	5064	3705	1	26.8220422674	26.8220422674	11	05 A	
+A_gam	cerebellum	locus	0.585281567221	3685	3685	5064	3684	1	27.2368161169	27.2368161169	12	05 A	
+A_deviance	cerebellum	locus	0.0779981324179	2411	2411	5064	2410	1	52.3997629864	52.3997629864	7	05 A	
+A_tau	cerebellum	locus	0.160544084381	3050	3050	5064	3049	1	39.7787872803	39.7787872803	9	05 A	
+amplitude	heart	locus	NA	NA	NA	1464	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+p90	heart	locus	NA	NA	NA	1464	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+gam	heart	locus	NA	NA	NA	1464	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+deviance	heart	locus	NA	NA	NA	1464	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+tau	heart	locus	NA	NA	NA	1464	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+stability	heart	locus	NA	NA	NA	1464	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+A_amplitude	heart	locus	0.0318338946563	3996	3996	4381	3995	1	8.7899543379	8.7899543379	13	05 A	
+A_gam	heart	locus	0.0880025423199	2556	2556	4381	2555	1	41.6666666667	41.6666666667	12	05 A	
+A_deviance	heart	locus	0.217212840702	2022	2022	4381	2021	1	53.8584474886	53.8584474886	11	05 A	
+A_tau	heart	locus	0.462893294158	707	707	4381	706	1	83.8812785388	83.8812785388	3	05 A	
+amplitude	kidney	locus	NA	NA	NA	1346	NA	NA	NA	NA	NA	05 V10	max_age_median<1
+p90	kidney	locus	NA	NA	NA	1346	NA	NA	NA	NA	NA	05 V10	max_age_median<1
+gam	kidney	locus	NA	NA	NA	1346	NA	NA	NA	NA	NA	05 V10	max_age_median<1
+deviance	kidney	locus	NA	NA	NA	1346	NA	NA	NA	NA	NA	05 V10	max_age_median<1
+tau	kidney	locus	NA	NA	NA	1346	NA	NA	NA	NA	NA	05 V10	max_age_median<1
+stability	kidney	locus	NA	NA	NA	1346	NA	NA	NA	NA	NA	05 V10	max_age_median<1
+A_amplitude	kidney	locus	0.0489535625004	3858	3858	4645	3857	1	16.9465977606	16.9465977606	14	05 A	
+A_gam	kidney	locus	0.172698245288	2759	2759	4645	2758	1	40.6115417743	40.6115417743	11	05 A	
+A_deviance	kidney	locus	0.11242147082	3450	3450	4645	3449	1	25.7321274763	25.7321274763	13	05 A	
+A_tau	kidney	locus	0.203172633537	3397	3397	4645	3396	1	26.8733850129	26.8733850129	12	05 A	
+amplitude	liver	locus	NA	NA	NA	939	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+p90	liver	locus	NA	NA	NA	939	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+gam	liver	locus	NA	NA	NA	939	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+deviance	liver	locus	NA	NA	NA	939	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+tau	liver	locus	NA	NA	NA	939	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+stability	liver	locus	NA	NA	NA	939	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+A_amplitude	liver	locus	0.0459233825399	1669	1669	3244	1668	1	48.5661424607	48.5661424607	6	05 A	
+A_gam	liver	locus	0.247876023618	1288	1288	3244	1287	1	60.3145235893	60.3145235893	7	05 A	
+A_deviance	liver	locus	0.223269417226	949	949	3244	948	1	70.7678075856	70.7678075856	4	05 A	
+A_tau	liver	locus	0.43735820781	1355	1355	3244	1354	1	58.2485353068	58.2485353068	3	05 A	
+amplitude	ovary	locus	NA	NA	NA	1370	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+p90	ovary	locus	NA	NA	NA	1370	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+gam	ovary	locus	NA	NA	NA	1370	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+deviance	ovary	locus	NA	NA	NA	1370	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+tau	ovary	locus	NA	NA	NA	1370	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+stability	ovary	locus	NA	NA	NA	1370	NA	NA	NA	NA	NA	05 V10	detected_ages<3|detected_fraction<20%|max_age_median<1
+A_amplitude	ovary	locus	0.0529980832304	2362	2362	4243	2361	1	44.342291372	44.342291372	10	05 A	
+A_gam	ovary	locus	0.432706457651	1471	1471	4243	1470	1	65.3465346535	65.3465346535	7	05 A	
+A_deviance	ovary	locus	0.275549287972	956	956	4243	955	1	77.4870344177	77.4870344177	4	05 A	
+A_tau	ovary	locus	NA	NA	NA	0	NA	NA	NA	NA	NA	05 A	无足够支持节点
+amplitude	testis	locus	NA	NA	NA	1682	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+p90	testis	locus	NA	NA	NA	1682	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+gam	testis	locus	NA	NA	NA	1682	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+deviance	testis	locus	NA	NA	NA	1682	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+tau	testis	locus	NA	NA	NA	1682	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+stability	testis	locus	NA	NA	NA	1682	NA	NA	NA	NA	NA	05 V10	detected_fraction<20%|max_age_median<1
+A_amplitude	testis	locus	0.0759244189269	2225	2225	4791	2224	1	53.5699373695	53.5699373695	7	05 A	
+A_gam	testis	locus	0.00153277474524	532	532	4791	531	1	88.9144050104	88.9144050104	3	05 A	
+A_deviance	testis	locus	0.528542684357	427	427	4791	426	1	91.1064718163	91.1064718163	2	05 A	
+A_tau	testis	locus	NA	NA	NA	0	NA	NA	NA	NA	NA	05 A	无足够支持节点

@@ -1,0 +1,19 @@
+metric	scope	unit	value	rank	tie_end	N	strictly_better	n_tied	percentile	percentile_low	better_in_union	source	note	meaning
+cross_organ	global	locus	5	136	136	5096	135	1	97.350343474	97.350343474	4	01	最佳配对三键排序，含重叠宿主	最佳基因为 CSNK2A1，包含共享 UTR
+adjusted_association	kidney	locus	0.62362463826	121	121	3583	120	1	96.6499162479	96.6499162479	6	03 all_adaptive	已知供体肾脏，按每个位点最强绝对值	TBC1D20，全策略 BH 未过 0.05
+network	global	locus	3	275	586	5096	274	312	94.6221786065	88.518155054	7	04 B	独立连接数，含重叠基因	局部三个可检验基因均连边
+structural	global	locus	0.865384615385	27	27	36	26	1	25.7142857143	25.7142857143	3	02 S2	仅描述 3′ UTR 覆盖比例，大不等于好	405/468 bp，整合元件有结构支持
+development	global	locus	NA	NA	NA	2390	NA	NA	NA	NA	NA	05 V10	无合格器官，主分析无名次	表达预筛不通过，不能判为零变化
+nonoverlap	global	locus	2	1017	1017	4853	1016	1	79.0601813685	79.0601813685	14	02	去掉重叠基因的跨器官最佳配对	跨器官复现强度降低至 2 个器官
+weighted	global	locus	0.722331808514	214	214	5096	213	1	95.8194308145	95.8194308145	7	04 B	加权连接度	网络 B 中的补充指标
+normalized	global	locus	1	1	631	5096	0	631	100	87.634936212	0	04 B	3/3，分母小于 5	631 个满分位点之一
+network_D	global	locus	2	445	994	4853	444	550	90.8491343776	79.5342126958	7	04 D	删除跨度重叠边	删除重叠基因仍有两条边
+M2_shared	kidney	locus	0.62362463826	22	22	419	21	1	94.976076555	94.976076555	1	03 shared	已知供体肾脏，相同模型 M2	M2 同类 BH 通过
+M2_terminal_UTR	kidney	locus	0.62362463826	7	7	29	6	1	78.5714285714	78.5714285714	1	03 terminal_UTR	已知供体肾脏，S2 子集	3′ UTR 组内描述
+M2_strict	kidney	locus	0.62362463826	2	2	5	1	1	75	75	1	03 strict	已知供体肾脏，严格结构组	严格同类位点内描述
+kidney_M2_FDR	kidney	NA	0.0365801813739	NA	NA	NA	NA	NA	NA	NA	NA	03 shared	NA	27 名已知供体，按 1192 对校正
+kidney_adaptive_FDR	kidney	NA	0.0532952116714	NA	NA	NA	NA	NA	NA	NA	NA	03 all_adaptive	NA	同一效应按 9402 对校正
+strict_structure_count	global	NA	5	NA	NA	NA	NA	NA	NA	NA	NA	02	NA	另 53 条状态未知
+jointly_higher	global	NA	10	NA	NA	NA	NA	NA	NA	NA	NA	01+03+04	NA	跨器官、肾脏条件关联、独立连接数均更高
+UTR_only_samples	kidney+ovary	NA	2	NA	NA	NA	NA	NA	NA	NA	NA	03	NA	两份 BAM 的区域证据无法推及所有样本
+experiment	HEK293T	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	user	NA	已确定右侧 468 bp，未提供功能读出
